@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>gzmatte</title>
-	<meta name="description" content="gzmatte: Twitch, GitHub, Discord and my hardware setup.">
-
+	
 	<meta name="twitter:image:src" content="https://repository-images.githubusercontent.com/688543986/73189a76-5a04-48e1-8665-ee5f30675d45">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="@gzmatte website">
@@ -22,87 +20,46 @@
 	<link rel="dns-prefetch" href="https://user-images.githubusercontent.com/">
 	<link rel="alternate icon" class="js-site-favicon" type="image/png" href="https://github.githubassets.com/favicons/favicon-dark.png">
 	<link rel="icon" class="js-site-favicon" type="image/svg+xml" href="https://github.githubassets.com/favicons/favicon-dark.svg">
-
+	
 	<link rel="icon" href="favicon.ico" type="image/png" />
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Reem+Kufi|Roboto:300" rel="stylesheet">
 	<link href="https://use.fontawesome.com/releases/v5.13.1/css/all.css" rel="stylesheet">
-
-	<style>
-		:root{
-			--sky:#74ACDF;
-			--ink:#0B1B33;
-			--mid:#FFFFFF;
-			--mid-ink:#0B1B33;
-			--mute:#44536B;
-			--font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-		}
-		@media (prefers-color-scheme: dark){
-			:root{
-				--mid:#0B1B33;
-				--mid-ink:#F3F7FB;
-				--mute:#9DB0C9;
-			}
-		}
-		*{box-sizing:border-box}
-		body{
-			margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;
-			background:var(--mid);color:var(--mid-ink);
-			font-family:var(--font);font-size:1rem;line-height:1.5;font-stretch:100%;
-			-webkit-font-smoothing:antialiased;
-		}
-		.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
-		a{color:inherit}
-		:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-		.mid :focus-visible{outline-color:var(--sky)}
-
-		.sky{background:var(--sky);color:var(--ink)}
-		.top{padding:1rem 0;font-weight:700;font-stretch:112%;font-size:1.05rem}
-
-		.mid{display:flex;align-items:center;padding:4rem 0}
-		.intro{
-			margin:0;max-width:17ch;
-			font-weight:800;font-stretch:125%;
-			font-size:clamp(2.1rem,7.2vw,5rem);line-height:1.04;letter-spacing:-.01em;
-		}
-		.tagline{margin:1.5rem 0 0;max-width:36ch;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--mute)}
-
-		.links{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;padding-top:1.4rem;padding-bottom:1.4rem}
-		.primary{
-			display:inline-block;padding:.7rem 1.3rem;border-radius:4px;
-			background:var(--ink);color:#fff;text-decoration:none;font-weight:700;
-		}
-		.primary:hover{background:#16305a}
-		.links a:not(.primary){text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:2px solid transparent}
-		.links a:not(.primary):hover{border-bottom-color:var(--ink)}
-		.links i{font-size:1.25em}
-
-		@media (max-width:560px){
-			.mid{padding:2.5rem 0}
-		}
-	</style>
+	<link rel="stylesheet" href="css/reset.css">
+	<link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/themes/white-indigo.css">
+	<!-- <link rel="stylesheet" href="css/themes/green-white.css"> ---->
+	<!-- <link rel="stylesheet" href="css/themes/red-white.css"> -->
+	<!-- <link rel="stylesheet" href="css/themes/grey-white.css"> -->
+	<!-- <link rel="stylesheet" href="css/themes/white-indigo.css"> -->
+	<!-- <link rel="stylesheet" href="css/themes/white-blue.css"> -->
+	<!-- <link rel="stylesheet" href="css/themes/white-grey.css"> --->
+	<!-- <link rel="stylesheet" href="css/themes/white-red.css"> --->
+	<!-- <link rel="stylesheet" href="css/themes/yellow-black.css"> --->
 </head>
 <body>
-	<header class="sky top">
-		<div class="wrap">gzmatte</div>
-	</header>
-
-	<main class="mid">
-		<div class="wrap">
-			<h1 class="intro">I didn't ask to be Argentine, I just had the privilege.</h1>
-			<p class="tagline">btw, I'm cooking some Windows stuff on GitHub.</p>
-		</div>
+	<main>
+		<div class="intro">I didn't ask to be Argentine, I just had the privilege.</div>
+		<div class="tagline">btw, I'm cooking some Windows stuff on GitHub.</div>
+		<!-- Find your icons from hered- https://fontawesome.com/icons?d=gallery&s=brands d-->
+		<div class="icons-social">
+			<a target="_blank" href="https://twitch.tv/gzmatte">
+        <i class="fab fa-twitch" aria-hidden="true" title="Twitch"></i>
+        <span class="sr-only">Twitch</span>
+      </a>
+      <a target="_blank" href="https://github.com/gzmatte">
+        <i class="fab fa-github" aria-hidden="true" title="GitHub"></i>
+        <span class="sr-only">GitHub</span>
+      </a>
+      <a target="_blank" href="https://discordapp.com/users/289796558097088512">
+        <i class="fab fa-discord" aria-hidden="true" title="Discord"></i>
+        <span class="sr-only">Discord</span>
+      </a>
+      <a href="hw/">
+        <i class="fas fa-microchip" aria-hidden="true" title="Hardware"></i>
+        <span class="sr-only">Hardware</span>
+      </a>
+    </div>
 	</main>
-
-	<footer class="sky">
-		<nav class="wrap links" aria-label="Links">
-			<a class="primary" href="hw/">Hardware</a>
-			<a target="_blank" rel="noopener" href="https://twitch.tv/gzmatte"><i class="fab fa-twitch" aria-hidden="true"></i>Twitch</a>
-			<a target="_blank" rel="noopener" href="https://github.com/gzmatte"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-			<a target="_blank" rel="noopener" href="https://discordapp.com/users/289796558097088512"><i class="fab fa-discord" aria-hidden="true"></i>Discord</a>
-		</nav>
-	</footer>
 </body>
 </html>

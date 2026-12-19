@@ -1,1 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware y periféricos · gzmatte</title>
+<meta name="description" content="Ryzen 7 9800X3D, RTX 3080 y periféricos de baja latencia: el setup de gzmatte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<!--
+  IMÁGENES: guardá las fotos de cada componente en la carpeta "hw/img/" (al lado de este index.html)
+  con estos nombres (PNG con fondo transparente queda mejor). Si falta alguna, la fila muestra
+  una sigla en su lugar y no se rompe nada.
+  cpu gpu ram mobo ssd water psu case · mouse keyboard display iem glasspad-yume glasspad-zhenhuo
+  mic cam sleeve glides · capture laptop
+-->
+<style>
+  :root{
+    --paper:#E8ECF1;
+    --panel:#F6F8FA;
+    --ink:#0E1726;
+    --mute:#566175;
+    --line:#C3CBD7;
+    --accent:#2A4BFF;
+    --on-accent:#ffffff;
+    --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0C111B;
+      --panel:#121927;
+      --ink:#E6EBF3;
+      --mute:#93A0B6;
+      --line:#263147;
+      --accent:#8097FF;
+      --on-accent:#0C111B;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font);font-size:1rem;line-height:1.55;font-stretch:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* barra superior */
+  .top{background:var(--paper);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem}
+  .back{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+  .back:hover{color:var(--accent)}
+
+
+  /* secciones */
+  section{padding:2.25rem 0 1.25rem}
+  main > section:first-child{padding-top:2.5rem}
+  h2.sec{margin:0 0 .75rem;font-size:1.65rem;font-weight:750;font-stretch:112%;letter-spacing:-.005em}
+  .list{border-bottom:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:9.5rem 1fr 7rem;gap:.5rem 1.5rem;align-items:center;
+    padding:1rem 0;border-top:1px solid var(--line);
+  }
+  .cat{color:var(--mute);font-size:.92rem}
+  .name{font-size:1.15rem;font-weight:650;line-height:1.3}
+  .spec{margin-top:.2rem;color:var(--mute);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .tag{
+    display:inline-block;margin:.35rem .4rem 0 0;padding:.05rem .5rem;
+    border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:.82rem;font-weight:600;
+  }
+  .thumb{
+    width:7rem;height:5rem;display:grid;place-items:center;overflow:hidden;
+    background:var(--panel);border-radius:6px;
+  }
+  .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+  .thumb.empty img{display:none}
+  .thumb.empty::after{content:attr(data-fallback);color:var(--mute);font-weight:800;font-stretch:125%;font-size:.85rem}
+  .row.multi .thumb{display:flex;gap:.25rem}
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr 5rem;grid-template-areas:"cat thumb" "main thumb";gap:.15rem 1rem}
+    .cat{grid-area:cat}.main{grid-area:main}.thumb{grid-area:thumb;width:5rem;height:4rem}
+  }
+
+  details.prev{margin-top:.6rem}
+  details.prev summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.92rem;width:max-content}
+  details.prev ul{margin:.5rem 0 0;padding-left:1.1rem;color:var(--mute);font-size:.95rem;columns:2;column-gap:2rem}
+  @media (max-width:640px){details.prev ul{columns:1}}
+
+  /* conexión del streaming */
+  .lanes{display:grid;gap:1.1rem;margin:0 0 1.5rem}
+  .lane{display:grid;gap:.4rem}
+  .lane h3{margin:0;font-size:.92rem;font-weight:600;color:var(--mute);font-stretch:100%}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .node{padding:.45rem .8rem;border:1px solid var(--ink);border-radius:4px;font-weight:650}
+  .link{display:flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.88rem;font-weight:600}
+  .link::before{content:"";width:1.6rem;height:2px;background:var(--accent)}
+  .link::after{content:"";width:.5rem;height:.5rem;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);margin-left:-.65rem}
+
+  /* filas sin imagen */
+  .row.plain{grid-template-columns:9.5rem 1fr}
+  @media (max-width:640px){
+    .row.plain{grid-template-columns:1fr;grid-template-areas:"cat" "main"}
+  }
+
+  footer{margin-top:3rem;padding:1.5rem 0 3rem;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">← gzmatte</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="hardware">
+    <h2 class="sec">Hardware</h2>
+    <div class="list">
+      <article class="row">
+        <div class="cat">CPU</div>
+        <div class="main"><div class="name">Ryzen 7 9800X3D</div><div class="spec">5,6 GHz</div><span class="tag">Overclocked</span></div>
+        <div class="thumb" data-fallback="CPU"><img src="img/cpu.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">GPU</div>
+        <div class="main"><div class="name">PNY XLR8 RTX 3080</div><div class="spec">10 GB</div><span class="tag">Overclocked</span></div>
+        <div class="thumb" data-fallback="GPU"><img src="img/gpu.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">RAM</div>
+        <div class="main"><div class="name">Kingston Fury 32 GB</div><div class="spec">6000 MHz · CL32</div><span class="tag">Overclock manual</span></div>
+        <div class="thumb" data-fallback="RAM"><img src="img/ram.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Motherboard</div>
+        <div class="main"><div class="name">MSI B850 Gaming Plus WiFi</div><span class="tag">Modded &amp; Scewin</span></div>
+        <div class="thumb" data-fallback="MB"><img src="img/mobo.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">NVMe</div>
+        <div class="main"><div class="name">Aorus 1 TB Gen4</div><div class="spec">7 GB/s</div><span class="tag">Tweaked</span></div>
+        <div class="thumb" data-fallback="SSD"><img src="img/ssd.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Watercooler</div>
+        <div class="main"><div class="name">Gigabyte GME 360 ICE</div></div>
+        <div class="thumb" data-fallback="AIO"><img src="img/water.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Fuente</div>
+        <div class="main"><div class="name">XPG Kyber 850W</div><div class="spec">80+ Gold</div></div>
+        <div class="thumb" data-fallback="PSU"><img src="img/psu.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Gabinete</div>
+        <div class="main"><div class="name">Solarmax CM-W950</div></div>
+        <div class="thumb" data-fallback="CASE"><img src="img/case.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="perifericos">
+    <h2 class="sec">Periféricos</h2>
+    <div class="list">
+      <article class="row">
+        <div class="cat">Mouse</div>
+        <div class="main">
+          <div class="name">ATK U2V2 Mini</div>
+          <details class="prev">
+            <summary>Mouses anteriores</summary>
+            <ul>
+              <li>GPX Superlight</li>
+              <li>Viper 8k</li>
+              <li>Viper V2 Pro</li>
+              <li>Phylina S450 Pro 4K</li>
+              <li>EGG OP1 8k (v1 y v2)</li>
+              <li>MChose L7 Ultra</li>
+              <li>Hitscan Hyperlight</li>
+              <li>Darmoshark M5 Pro</li>
+            </ul>
+          </details>
+        </div>
+        <div class="thumb" data-fallback="MOUSE"><img src="img/mouse.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Teclado</div>
+        <div class="main"><div class="name">NuPhy Air60 HE 8K</div><div class="spec">0,1 ms · 0,01 mm</div></div>
+        <div class="thumb" data-fallback="KB"><img src="img/keyboard.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Monitor</div>
+        <div class="main"><div class="name">ASUS ROG Strix XG259QNS</div><div class="spec">380 Hz · 0,3 ms</div></div>
+        <div class="thumb" data-fallback="LCD"><img src="img/display.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">IEMs</div>
+        <div class="main"><div class="name">Tangzu Wan'er SG 2</div><span class="tag">1 ms tweak</span></div>
+        <div class="thumb" data-fallback="IEM"><img src="img/iem.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Glasspad</div>
+        <div class="main"><div class="name">Wallhack SP-004 Faith Yume</div><div class="spec">Edición limitada</div></div>
+        <div class="thumb" data-fallback="PAD"><img src="img/glasspad-yume.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Glasspad</div>
+        <div class="main"><div class="name">Zhenhuo Summer Day</div></div>
+        <div class="thumb" data-fallback="PAD"><img src="img/glasspad-zhenhuo.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Micrófono</div>
+        <div class="main"><div class="name">Fifine AM8</div><div class="spec">XLR</div></div>
+        <div class="thumb" data-fallback="MIC"><img src="img/mic.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Cámara</div>
+        <div class="main"><div class="name">Razer Kiyo</div><div class="spec">60 fps</div></div>
+        <div class="thumb" data-fallback="CAM"><img src="img/cam.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Arm sleeve</div>
+        <div class="main"><div class="name">WLMouse o ATK Tropix</div></div>
+        <div class="thumb" data-fallback="ARM"><img src="img/sleeve.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Glides</div>
+        <div class="main"><div class="name">X-Raypad U9 Ultra</div></div>
+        <div class="thumb" data-fallback="GLD"><img src="img/glides.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="streaming">
+    <h2 class="sec">Streaming a doble PC</h2>
+
+    <div class="lanes">
+      <div class="lane">
+        <h3>Video</h3>
+        <div class="chain">
+          <span class="node">PC principal</span>
+          <span class="link">HDMI, pantalla duplicada</span>
+          <span class="node">Capturadora</span>
+          <span class="link">video</span>
+          <span class="node">Laptop (stream)</span>
+        </div>
+      </div>
+      <div class="lane">
+        <h3>Audio</h3>
+        <div class="chain">
+          <span class="node">PC principal</span>
+          <span class="link">Remote Sound</span>
+          <span class="node">Laptop (stream)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="list">
+      <article class="row">
+        <div class="cat">Capturadora</div>
+        <div class="main"><div class="name">Capturadora HDMI</div><div class="spec">1080p · 60 fps</div></div>
+        <div class="thumb" data-fallback="CAP"><img src="img/capture.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+      <article class="row">
+        <div class="cat">Laptop (stream)</div>
+        <div class="main">
+          <div class="name">Legion 5 15ACH6A</div>
+          <div class="spec">Ryzen 5 5600H · RX 6650M · 16 GB 3200 MHz · 1440p 180 Hz</div>
+        </div>
+        <div class="thumb" data-fallback="LAP"><img src="img/laptop.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="fps">
+    <h2 class="sec">FPS</h2>
+    <div class="list">
+      <article class="row plain"><div class="cat">Valorant</div><div class="main"><div class="name">1100 fps de promedio</div><div class="spec">1800 fps de máximo</div></div></article>
+      <article class="row plain"><div class="cat">CS2</div><div class="main"><div class="name">800 fps de promedio</div><div class="spec">1150 fps de máximo</div></div></article>
+      <article class="row plain"><div class="cat">Fortnite</div><div class="main"><div class="name">760 fps de promedio</div><div class="spec">1100 fps de máximo</div></div></article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Actualizado en enero de 2026</span>
+    <a href="../">Volver a gzmatte.github.io</a>
+  </div>
+</footer>
+
+</body>
+</html>
